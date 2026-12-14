@@ -27,59 +27,7 @@ app.post('/api/admin', (req, res) => {
   return res.status(401).json({ ok: false, error: 'Wrong PIN' });
 });
 
-async function synthesizeGeminiSpeech(apiKey, text, voiceName, tone) {
-  const toneGuide = {
-    natural: 'natural, warm, realistic conversational tone',
-    soft: 'soft, gentle, sweet low-volume tone',
-    confident: 'clear, confident, expressive tone',
-    energetic: 'bright, lively, energetic tone',
-    whisper: 'soft, close-mic whispery tone'
-  }[tone] || 'natural, warm, realistic conversational tone';
-
-  const models = ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts'];
-  let lastError = 'TTS failed';
-
-  for (const model of models) {
-    const ttsUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const ttsRes = await fetch(ttsUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{
-          role: 'user',
-          parts: [{ text: `Say the following verbatim in a ${toneGuide}: ${text}` }]
-        }],
-        generationConfig: {
-          responseModalities: ['AUDIO'],
-          speechConfig: {
-            voiceConfig: {
-              prebuiltVoiceConfig: { voiceName }
-            }
-          }
-        }
-      })
-    });
-
-    const ttsData = await ttsRes.json();
-    if (ttsRes.ok) {
-      const parts = ttsData?.candidates?.[0]?.content?.parts || [];
-      const audioPart = parts.find((p) => p.inlineData && p.inlineData.data);
-      if (audioPart) {
-        return {
-          ok: true,
-          audioBase64: audioPart.inlineData.data,
-          mimeType: audioPart.inlineData.mimeType || 'audio/L16;codec=pcm;rate=24000'
-        };
-      }
-    } else {
-      lastError = ttsData?.error?.message || `TTS Error (${ttsRes.status})`;
-    }
-  }
-
-  return { ok: false, error: lastError };
-}
-
-// 1-Click Voice Preview Endpoint
+// 1-Click Sample Voice Preview
 app.post('/api/test-tts', async (req, res) => {
   try {
     const apiKey = (process.env.GEMINI_API_KEY || '').trim();
@@ -87,86 +35,189 @@ app.post('/api/test-tts', async (req, res) => {
       return res.status(500).json({ ok: false, error: 'GEMINI_API_KEY missing on Render' });
     }
     const {
-      text = 'Hello, ab meri aawaz bilkul saaf aur asli ladki jaisi sunai degi.',
+      text = 'Hello, ab meri aawaz bilkul natural aur live sunai degi.',
       voiceName = 'Aoede',
       tone = 'natural'
     } = req.body || {};
 
-    const result = await synthesizeGeminiSpeech(apiKey, text, voiceName, tone);
-    if (!result.ok) return res.status(502).json(result);
-    return res.json(result);
-  } catch (err) {
-    return res.status(500).json({ ok: false, error: err.message || 'Server error' });
-  }
-});
+    const toneGuide = {
+      natural: 'natural, warm, realistic young woman conversational tone',
+      soft: 'soft, gentle, sweet low-volume tone',
+      confident: 'clear, confident, expressive tone',
+      energetic: 'bright, lively, energetic tone',
+      whisper: 'soft, close-mic whispery tone'
+    }[tone] || 'natural, warm, realistic young woman conversational tone';
 
-// Hands-Free Speech -> Gemini Studio Voice Conversion
-app.post('/api/convert', async (req, res) => {
-  try {
-    const apiKey = (process.env.GEMINI_API_KEY || '').trim();
-    if (!apiKey) {
-      return res.status(500).json({ ok: false, error: 'GEMINI_API_KEY missing on Render' });
-    }
+    const ttsModels = ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts'];
+    let lastErr = 'TTS failed';
 
-    const { audioBase64, mimeType = 'audio/wav', voiceName = 'Aoede', tone = 'natural' } = req.body || {};
-    if (!audioBase64) {
-      return res.status(400).json({ ok: false, error: 'Empty audio' });
-    }
-
-    // Step 1: Fast exact transcription
-    const sttUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const sttRes = await fetch(sttUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{
-          role: 'user',
-          parts: [
-            { inlineData: { mimeType, data: audioBase64 } },
-            { text: 'Transcribe the exact spoken words verbatim in the original language (Hindi, Hinglish, or English). Output ONLY the spoken words with no extra text. If there is only noise or silence, output SILENCE.' }
-          ]
-        }],
-        generationConfig: {
-          thinkingConfig: { thinkingBudget: 0 }
-        }
-      })
-    });
-
-    const sttData = await sttRes.json();
-    if (!sttRes.ok) {
-      return res.status(sttRes.status).json({
-        ok: false,
-        error: sttData?.error?.message || `STT Error (${sttRes.status})`
+    for (const model of ttsModels) {
+      const ttsUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const ttsRes = await fetch(ttsUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{
+            role: 'user',
+            parts: [{ text: `Speak naturally in a ${toneGuide}: ${text}` }]
+          }],
+          generationConfig: {
+            responseModalities: ['AUDIO'],
+            speechConfig: {
+              voiceConfig: {
+                prebuiltVoiceConfig: { voiceName }
+              }
+            }
+          }
+        })
       });
+
+      const ttsData = await ttsRes.json();
+      if (ttsRes.ok) {
+        const parts = ttsData?.candidates?.[0]?.content?.parts || [];
+        const audioPart = parts.find((p) => p.inlineData && p.inlineData.data);
+        if (audioPart) {
+          return res.json({
+            ok: true,
+            audioBase64: audioPart.inlineData.data,
+            mimeType: audioPart.inlineData.mimeType || 'audio/L16;codec=pcm;rate=24000'
+          });
+        }
+      } else {
+        lastErr = ttsData?.error?.message || `TTS Error (${ttsRes.status})`;
+      }
     }
 
-    const transcript = (sttData?.candidates?.[0]?.content?.parts || [])
-      .map((p) => p.text || '')
-      .join(' ')
-      .trim();
-
-    if (!transcript || transcript.toUpperCase() === 'SILENCE') {
-      return res.status(200).json({ ok: false, silent: true, error: 'Koi word nahi pakda gaya, thoda paas se bolo' });
-    }
-
-    // Step 2: Speak exact words in Gemini Studio Voice
-    const ttsResult = await synthesizeGeminiSpeech(apiKey, transcript, voiceName, tone);
-    if (!ttsResult.ok) {
-      return res.status(502).json(ttsResult);
-    }
-
-    return res.json({
-      ok: true,
-      transcript,
-      audioBase64: ttsResult.audioBase64,
-      mimeType: ttsResult.mimeType
-    });
+    return res.status(502).json({ ok: false, error: lastErr });
   } catch (err) {
     return res.status(500).json({ ok: false, error: err.message || 'Server error' });
   }
 });
 
-// 1-on-1 Live WebRTC Call Signaling
+// Direct Gemini Multimodal Live Audio-to-Audio Stream Proxy
+const LIVE_MODELS = [
+  'models/gemini-2.5-flash-native-audio-latest',
+  'models/gemini-2.5-flash-native-audio-preview-12-2025',
+  'models/gemini-2.5-flash-native-audio-preview-09-2025',
+  'models/gemini-live-2.5-flash-preview',
+  'models/gemini-2.0-flash-live-001',
+  'models/gemini-2.0-flash-exp'
+];
+
+function startGeminiLiveSession(clientWs, voiceName, tone, modelIndex = 0) {
+  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+  if (!apiKey) {
+    sendJson(clientWs, { type: 'live-error', message: 'GEMINI_API_KEY missing on Render' });
+    return;
+  }
+
+  closeGeminiSession(clientWs);
+
+  if (modelIndex >= LIVE_MODELS.length) {
+    sendJson(clientWs, { type: 'live-error', message: 'Live model connect nahi ho paya' });
+    return;
+  }
+
+  const model = LIVE_MODELS[modelIndex];
+  const toneGuide = {
+    natural: 'natural, warm, realistic young woman conversational tone',
+    soft: 'soft, gentle, sweet intimate tone',
+    confident: 'clear, confident, expressive tone',
+    energetic: 'bright, lively, playful tone',
+    whisper: 'soft, close-mic whispery tone'
+  }[tone] || 'natural, warm, realistic young woman conversational tone';
+
+  const geminiUrl = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${encodeURIComponent(apiKey)}`;
+  const gWs = new WebSocket(geminiUrl);
+
+  clientWs.geminiWs = gWs;
+  clientWs.geminiReady = false;
+
+  gWs.on('open', () => {
+    const setupMsg = {
+      setup: {
+        model,
+        generationConfig: {
+          responseModalities: ['AUDIO'],
+          speechConfig: {
+            voiceConfig: {
+              prebuiltVoiceConfig: {
+                voiceName: voiceName || 'Aoede'
+              }
+            }
+          }
+        },
+        systemInstruction: {
+          parts: [{
+            text: `ROLE: Invisible real-time voice repeater on a phone call. TASK: Repeat ONLY the exact words spoken by the user in the exact same language (Hindi, Hinglish, or English). Match their natural human emotion, laughter, and flow using a ${toneGuide}. STRICT RULES: 1) NEVER answer questions. 2) NEVER reply conversationally or add greetings/extra words. 3) Output ONLY the user's exact words verbatim.`
+          }]
+        }
+      }
+    };
+    gWs.send(JSON.stringify(setupMsg));
+  });
+
+  gWs.on('message', (raw) => {
+    let data;
+    try {
+      data = JSON.parse(raw.toString('utf8'));
+    } catch {
+      return;
+    }
+
+    if (data.setupComplete) {
+      clientWs.geminiReady = true;
+      sendJson(clientWs, { type: 'live-ready', model });
+      return;
+    }
+
+    const parts = data?.serverContent?.modelTurn?.parts || [];
+    for (const part of parts) {
+      if (part.inlineData && part.inlineData.data) {
+        sendJson(clientWs, {
+          type: 'live-audio',
+          audioBase64: part.inlineData.data,
+          mimeType: part.inlineData.mimeType || 'audio/pcm;rate=24000'
+        });
+      }
+    }
+
+    if (data?.serverContent?.turnComplete) {
+      sendJson(clientWs, { type: 'live-turn-complete' });
+    }
+  });
+
+  gWs.on('close', (code, reason) => {
+    if (clientWs.geminiWs !== gWs) return;
+    const wasReady = clientWs.geminiReady;
+    clientWs.geminiWs = null;
+    clientWs.geminiReady = false;
+
+    if (!wasReady && modelIndex + 1 < LIVE_MODELS.length) {
+      startGeminiLiveSession(clientWs, voiceName, tone, modelIndex + 1);
+      return;
+    }
+
+    const reasonText = reason ? reason.toString('utf8') : '';
+    sendJson(clientWs, {
+      type: 'live-closed',
+      message: reasonText || `Stream closed (${code})`
+    });
+  });
+
+  gWs.on('error', () => {});
+}
+
+function closeGeminiSession(clientWs) {
+  if (clientWs.geminiWs) {
+    const old = clientWs.geminiWs;
+    clientWs.geminiWs = null;
+    clientWs.geminiReady = false;
+    try { old.close(); } catch {}
+  }
+}
+
+// 1-on-1 Live WebRTC Call Signaling + Gemini Live Audio Stream
 const rooms = new Map();
 
 function sendJson(ws, data) {
@@ -177,12 +228,38 @@ function sendJson(ws, data) {
 
 wss.on('connection', (ws) => {
   ws.roomCode = null;
+  ws.geminiWs = null;
+  ws.geminiReady = false;
 
   ws.on('message', (raw) => {
     let msg;
     try {
-      msg = JSON.parse(raw);
+      msg = JSON.parse(raw.toString('utf8'));
     } catch {
+      return;
+    }
+
+    if (msg.type === 'start-live') {
+      startGeminiLiveSession(ws, msg.voiceName || 'Aoede', msg.tone || 'natural', 0);
+      return;
+    }
+
+    if (msg.type === 'stop-live') {
+      closeGeminiSession(ws);
+      return;
+    }
+
+    if (msg.type === 'audio-chunk') {
+      if (ws.geminiWs && ws.geminiWs.readyState === WebSocket.OPEN && ws.geminiReady && msg.data) {
+        ws.geminiWs.send(JSON.stringify({
+          realtimeInput: {
+            mediaChunks: [{
+              mimeType: 'audio/pcm;rate=16000',
+              data: msg.data
+            }]
+          }
+        }));
+      }
       return;
     }
 
@@ -238,7 +315,10 @@ wss.on('connection', (ws) => {
     }
   });
 
-  ws.on('close', () => cleanupPeer(ws));
+  ws.on('close', () => {
+    closeGeminiSession(ws);
+    cleanupPeer(ws);
+  });
 });
 
 function cleanupPeer(ws) {
@@ -257,5 +337,5 @@ function cleanupPeer(ws) {
 
 const PORT = process.env.PORT || 10000;
 server.listen(PORT, () => {
-  console.log(`Gemini Studio Voice Call running on port ${PORT}`);
+  console.log(`Gemini Real-Time Live Voice Call running on port ${PORT}`);
 });
