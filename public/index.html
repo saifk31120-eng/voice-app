@@ -24,14 +24,14 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
     .app {
       width: 100%;
       max-width: 460px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
     .top-bar {
       display: flex;
@@ -75,7 +75,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 14px;
+      padding: 13px 14px;
     }
     .row-between {
       display: flex;
@@ -109,6 +109,34 @@
     }
     .switch.on::after { transform: translateX(22px); }
 
+    .quick-bar {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .mini-btn {
+      flex: 1;
+      background: #1f2538;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .mini-btn.on {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--sky);
+      color: var(--sky);
+    }
+
     .tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -118,7 +146,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 10px;
+      padding: 9px;
       border-radius: 12px;
       font-size: 13px;
       font-weight: 600;
@@ -133,21 +161,24 @@
 
     .voices {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
     }
     .voice-card {
       background: var(--card);
       border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 10px;
+      border-radius: 14px;
+      padding: 10px 12px;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
       transition: 0.15s;
     }
     .voice-card.active {
       background: var(--card-active);
       border-color: var(--accent);
-      box-shadow: 0 0 18px rgba(124, 92, 255, 0.2);
+      box-shadow: 0 0 16px rgba(124, 92, 255, 0.2);
     }
     .avatar {
       width: 34px;
@@ -158,12 +189,11 @@
       justify-content: center;
       font-weight: 700;
       font-size: 14px;
-      margin-bottom: 8px;
       color: #fff;
+      flex-shrink: 0;
     }
     .v-name { font-size: 14px; font-weight: 700; }
-    .v-tag { font-size: 11px; color: var(--sky); margin-top: 2px; }
-    .v-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .v-desc { font-size: 11px; color: var(--muted); }
 
     .tones {
       display: flex;
@@ -175,7 +205,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 7px 12px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
@@ -192,31 +222,44 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
-      padding: 18px 14px;
+      gap: 10px;
+      padding: 16px 14px;
       text-align: center;
     }
     .mic-orb {
-      width: 82px;
-      height: 82px;
+      width: 74px;
+      height: 74px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #a78bfa, var(--accent));
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
+      font-size: 28px;
       cursor: pointer;
       box-shadow: 0 0 24px var(--accent-glow);
-      transition: transform 0.12s ease, background 0.2s ease;
+      transition: transform 0.1s ease, background 0.2s ease;
       user-select: none;
     }
     .mic-orb.speaking {
       background: radial-gradient(circle at 30% 30%, #34d399, var(--green));
-      box-shadow: 0 0 30px rgba(16, 185, 129, 0.65);
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.65);
     }
     .mic-orb.converting {
       background: radial-gradient(circle at 30% 30%, #7dd3fc, #0284c7);
       box-shadow: 0 0 28px rgba(56, 189, 248, 0.6);
+    }
+    .meter-track {
+      width: 100%;
+      height: 6px;
+      background: #1f2538;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #10b981);
+      transition: width 0.08s linear;
     }
     .status-pill {
       background: #1f2538;
@@ -225,24 +268,12 @@
       border-radius: 999px;
       font-size: 12px;
       color: #e5e7eb;
+      max-width: 100%;
     }
-
-    .controls-row {
-      display: flex;
-      gap: 10px;
-      width: 100%;
-    }
-    .ctrl-box {
-      flex: 1;
-      background: #1a2030;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .transcript-box {
       font-size: 12px;
-      font-weight: 600;
+      color: var(--sky);
+      min-height: 16px;
     }
     .slider-wrap {
       width: 100%;
@@ -321,12 +352,19 @@
       </div>
     </div>
 
-    <div class="card row-between">
-      <div>
-        <div class="title" id="aiStateTitle">Gemini AI Voice: OFF</div>
-        <div class="sub" id="aiStateSub">Abhi normal aawaz jaa rahi hai • ON karo badalne ke liye</div>
+    <div class="card">
+      <div class="row-between">
+        <div>
+          <div class="title" id="aiStateTitle">Gemini AI Voice: OFF</div>
+          <div class="sub" id="aiStateSub">Abhi normal aawaz jaa rahi hai • ON karo badalne ke liye</div>
+        </div>
+        <div class="switch" id="voiceToggle"></div>
       </div>
-      <div class="switch" id="voiceToggle"></div>
+
+      <div class="quick-bar">
+        <button class="mini-btn" id="selfTestBtn">🎧 Self-Test: OFF</button>
+        <button class="mini-btn" id="testVoiceBtn">🔊 Voice Suno</button>
+      </div>
     </div>
 
     <div class="tabs">
@@ -347,26 +385,16 @@
 
     <div class="card live-hub">
       <div class="mic-orb" id="micOrb">🎙️</div>
-      <div class="title" id="liveHeadline">Hands-Free Auto Mic</div>
-      <div class="status-pill" id="statusPill">Bina button dabaye seedha bolo</div>
-
-      <div class="controls-row">
-        <div class="ctrl-box">
-          <span>🎧 Self-Test</span>
-          <div class="switch" id="selfTestToggle"></div>
-        </div>
-        <div class="ctrl-box">
-          <span>✨ Engine</span>
-          <span style="color:#38bdf8;">Gemini Studio</span>
-        </div>
-      </div>
+      <div class="meter-track"><div class="meter-fill" id="micLevelBar"></div></div>
+      <div class="status-pill" id="statusPill">Upar switch ON karke bolo ya "Voice Suno" dabao</div>
+      <div class="transcript-box" id="transcriptBox"></div>
 
       <div class="slider-wrap">
         <div class="row-between" style="font-size:12px;">
           <span>🔊 Clean Output Volume</span>
-          <span id="gainLabel" style="color:#38bdf8;font-weight:700;">110%</span>
+          <span id="gainLabel" style="color:#38bdf8;font-weight:700;">120%</span>
         </div>
-        <input type="range" id="gainSlider" min="70" max="160" value="110" />
+        <input type="range" id="gainSlider" min="70" max="170" value="120" />
       </div>
     </div>
   </div>
@@ -382,7 +410,7 @@
 
       <div id="roomIdleView" style="display:flex;flex-direction:column;gap:10px;">
         <button class="btn-primary" id="createRoomBtn">+ Create New Call Room</button>
-        <div style="text-align:center;font-size:12px;color:var(--muted);">— YA DOST KA CODE DAALO —</div>
+        <div style="text-align:center;font-size:12px;color:var(--muted);">— YA CODE DAALO —</div>
         <input type="text" id="joinCodeInput" maxlength="4" placeholder="4-digit Room Code" />
         <button class="btn-secondary" id="joinRoomBtn">Join Room</button>
       </div>
@@ -415,7 +443,6 @@
   <audio id="remoteAudio" autoplay playsinline></audio>
 
   <script>
-    // Authentic Gemini Prebuilt Studio Voices
     const VOICES = {
       girls: [
         { name: 'Ananya', voiceId: 'Aoede', desc: 'Natural Sweet', color: '#f472b6' },
@@ -438,18 +465,18 @@
     let currentTone = 'natural';
     let aiVoiceOn = false;
     let selfTestOn = false;
-    let outputVolume = 1.1;
+    let outputVolume = 1.2;
 
-    // Clean Web Audio Engine (Zero clipping, 24kHz Gemini playback + Hands-free VAD)
     let audioCtx = null;
     let rawMicStream = null;
-    let rawAudioTrack = null;
+    let rawMuteGain = null;
+    let rawDest = null;
     let aiDest = null;
     let masterGain = null;
     let nextPlayTime = 0;
     let isAiSpeaking = false;
 
-    // Hands-Free Auto Speech Detection (VAD)
+    // Hands-Free VAD state
     let isRecordingPhrase = false;
     let speechBuffers = [];
     let speechSampleCount = 0;
@@ -477,9 +504,10 @@
         card.className = 'voice-card' + (selectedVoice.name === v.name ? ' active' : '');
         card.innerHTML = `
           <div class="avatar" style="background:${v.color};">${v.name[0]}</div>
-          <div class="v-name">${v.name}</div>
-          <div class="v-tag">${v.voiceId}</div>
-          <div class="v-desc">${v.desc}</div>
+          <div>
+            <div class="v-name">${v.name}</div>
+            <div class="v-desc">${v.desc}</div>
+          </div>
         `;
         card.onclick = () => {
           selectedVoice = v;
@@ -490,24 +518,11 @@
       });
     }
 
-    async function ensureAudioSetup() {
-      if (!rawMicStream) {
-        rawMicStream = await navigator.mediaDevices.getUserMedia({
-          audio: {
-            echoCancellation: true,
-            noiseSuppression: true,
-            autoGainControl: true
-          }
-        });
-        rawAudioTrack = rawMicStream.getAudioTracks()[0];
-        rawAudioTrack.enabled = !aiVoiceOn;
-      }
-
+    async function ensurePlaybackContext() {
       if (!audioCtx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         audioCtx = new AC();
 
-        // Transparent limiter so audio NEVER cracks or distorts
         const limiter = audioCtx.createDynamicsCompressor();
         limiter.threshold.value = -6;
         limiter.knee.value = 12;
@@ -523,19 +538,48 @@
         limiter.connect(masterGain);
         masterGain.connect(aiDest);
         window._aiLimiter = limiter;
-
-        setupHandsFreeVad();
       }
-
       if (audioCtx.state === 'suspended') {
         await audioCtx.resume();
       }
-
       updateSelfTestRouting();
+    }
+
+    async function ensureFullMicEngine() {
+      await ensurePlaybackContext();
+
+      if (!rawMicStream) {
+        rawMicStream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true
+          }
+        });
+
+        const micSource = audioCtx.createMediaStreamSource(rawMicStream);
+
+        // Separate WebRTC normal voice mute gate so VAD ALWAYS hears the mic
+        rawMuteGain = audioCtx.createGain();
+        rawMuteGain.gain.value = aiVoiceOn ? 0 : 1;
+        rawDest = audioCtx.createMediaStreamDestination();
+        micSource.connect(rawMuteGain);
+        rawMuteGain.connect(rawDest);
+
+        setupHandsFreeVad(micSource);
+      }
+
+      if (rawMuteGain) {
+        rawMuteGain.gain.setTargetAtTime(aiVoiceOn ? 0 : 1, audioCtx.currentTime, 0.02);
+      }
       updateStatusBanner();
     }
 
     function updateSelfTestRouting() {
+      const btn = document.getElementById('selfTestBtn');
+      btn.textContent = `🎧 Self-Test: ${selfTestOn ? 'ON' : 'OFF'}`;
+      btn.classList.toggle('on', selfTestOn);
+
       if (!audioCtx || !masterGain) return;
       try { masterGain.disconnect(audioCtx.destination); } catch {}
       if (selfTestOn) {
@@ -553,12 +597,12 @@
         ? `Asli ${selectedVoice.name} (${selectedVoice.voiceId}) voice active hai`
         : 'Abhi normal aawaz jaa rahi hai • ON karo badalne ke liye';
 
-      if (rawAudioTrack) {
-        rawAudioTrack.enabled = !aiVoiceOn;
+      if (rawMuteGain && audioCtx) {
+        rawMuteGain.gain.setTargetAtTime(aiVoiceOn ? 0 : 1, audioCtx.currentTime, 0.02);
       }
 
-      if (!audioCtx) {
-        pillEl.textContent = 'Upar switch ya Self-Test ON karo';
+      if (!rawMicStream) {
+        pillEl.textContent = 'Upar switch ON karke bolo ya "Voice Suno" dabao';
         return;
       }
 
@@ -568,7 +612,7 @@
         pillEl.textContent = '🎙️ Sun raha hai... (bolte raho)';
       } else if (aiVoiceOn) {
         pillEl.textContent = selfTestOn
-          ? `🎧 Self-Test Ready • Seedha bolo (${selectedVoice.name})`
+          ? `🎧 Ready • Seedha bolo (${selectedVoice.name})`
           : `📞 Live AI Ready • Seedha bolo (${selectedVoice.name})`;
       } else {
         pillEl.textContent = roomCode
@@ -577,39 +621,39 @@
       }
     }
 
-    // Hands-Free Voice Activity Detector (captures full words cleanly without button hold)
-    function setupHandsFreeVad() {
-      const source = audioCtx.createMediaStreamSource(rawMicStream);
+    function setupHandsFreeVad(micSource) {
       const processor = audioCtx.createScriptProcessor(2048, 1, 1);
       const silentSink = audioCtx.createGain();
       silentSink.gain.value = 0;
 
-      source.connect(processor);
+      micSource.connect(processor);
       processor.connect(silentSink);
       silentSink.connect(audioCtx.destination);
 
       const sampleRate = audioCtx.sampleRate;
       const chunkMs = (2048 / sampleRate) * 1000;
-      const maxPreRollChunks = Math.ceil(320 / chunkMs); // ~320ms pre-roll so first word never cuts
+      const maxPreRollChunks = Math.ceil(350 / chunkMs);
 
       processor.onaudioprocess = (e) => {
         const input = e.inputBuffer.getChannelData(0);
 
-        // Calculate RMS volume
         let sumSq = 0;
         for (let i = 0; i < input.length; i++) {
           sumSq += input[i] * input[i];
         }
         const rms = Math.sqrt(sumSq / input.length);
 
+        const levelBar = document.getElementById('micLevelBar');
         const orb = document.getElementById('micOrb');
-        if (rms > 0.015 && !isAiSpeaking) {
-          orb.style.transform = `scale(${(1 + Math.min(0.22, rms * 2.2)).toFixed(3)})`;
+        const pct = Math.min(100, Math.round(rms * 1400));
+        levelBar.style.width = `${pct}%`;
+
+        if (rms > 0.006 && !isAiSpeaking) {
+          orb.style.transform = `scale(${(1 + Math.min(0.22, rms * 3.5)).toFixed(3)})`;
         } else {
           orb.style.transform = 'scale(1)';
         }
 
-        // Only capture for Gemini when AI Voice is ON and Gemini audio isn't echoing back
         if (!aiVoiceOn || isAiSpeaking) {
           isRecordingPhrase = false;
           speechBuffers = [];
@@ -619,7 +663,7 @@
         }
 
         const copy = new Float32Array(input);
-        const speechThreshold = 0.018;
+        const speechThreshold = 0.0075; // Sensitive for laptop & phone mics
 
         if (!isRecordingPhrase) {
           preRollBuffers.push(copy);
@@ -638,14 +682,13 @@
           speechBuffers.push(copy);
           speechSampleCount += copy.length;
 
-          if (rms > speechThreshold * 0.85) {
+          if (rms > speechThreshold * 0.8) {
             silenceMs = 0;
           } else {
             silenceMs += chunkMs;
           }
 
           const durationSec = speechSampleCount / sampleRate;
-          // Send after 550ms pause or max 7 seconds per phrase
           if (silenceMs >= 550 || durationSec >= 7.0) {
             const captured = speechBuffers;
             const totalSamples = speechSampleCount;
@@ -655,7 +698,7 @@
             silenceMs = 0;
             orb.classList.remove('speaking');
 
-            if (durationSec >= 0.45) {
+            if (durationSec >= 0.4) {
               processAndSendPhrase(captured, totalSamples, sampleRate);
             } else {
               updateStatusBanner();
@@ -673,7 +716,6 @@
         offset += c.length;
       }
 
-      // Downsample cleanly to 16kHz mono for fast, crisp Gemini upload
       const targetRate = 16000;
       const ratio = inputSampleRate / targetRate;
       const newLength = Math.round(merged.length / ratio);
@@ -695,8 +737,8 @@
       writeStr(8, 'WAVE');
       writeStr(12, 'fmt ');
       view.setUint32(16, 16, true);
-      view.setUint16(20, 1, true); // PCM
-      view.setUint16(22, 1, true); // Mono
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
       view.setUint32(24, targetRate, true);
       view.setUint32(28, targetRate * 2, true);
       view.setUint16(32, 2, true);
@@ -743,6 +785,9 @@
           return;
         }
 
+        if (data.transcript) {
+          document.getElementById('transcriptBox').textContent = `"${data.transcript}"`;
+        }
         await playCleanGeminiAudio(data.audioBase64, data.mimeType);
       } catch (err) {
         document.getElementById('statusPill').textContent = '⚠️ Network slow, dubara bolo';
@@ -756,21 +801,21 @@
     }
 
     async function playCleanGeminiAudio(base64, mimeType) {
-      if (!audioCtx) return;
-      if (audioCtx.state === 'suspended') await audioCtx.resume();
+      await ensurePlaybackContext();
 
       const binary = atob(base64);
       const bytes = new Uint8Array(binary.length);
       for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
 
       let audioBuffer;
-      if (mimeType && mimeType.includes('pcm')) {
+      if (mimeType && (mimeType.includes('pcm') || mimeType.includes('L16'))) {
         const rateMatch = mimeType.match(/rate=(\d+)/);
         const pcmRate = rateMatch ? Number(rateMatch[1]) : 24000;
-        const int16 = new Int16Array(bytes.buffer, bytes.byteOffset, Math.floor(bytes.byteLength / 2));
-        audioBuffer = audioCtx.createBuffer(1, int16.length, pcmRate);
+        const sampleCount = Math.floor(bytes.byteLength / 2);
+        const int16 = new Int16Array(bytes.buffer, bytes.byteOffset, sampleCount);
+        audioBuffer = audioCtx.createBuffer(1, sampleCount, pcmRate);
         const channel = audioBuffer.getChannelData(0);
-        for (let i = 0; i < int16.length; i++) {
+        for (let i = 0; i < sampleCount; i++) {
           channel[i] = int16[i] / 32768.0;
         }
       } else {
@@ -794,7 +839,7 @@
       source.start(startAt);
     }
 
-    // Live WebRTC Room Call (Partner hears Gemini voice when ON, real voice when OFF)
+    // WebSocket + WebRTC Call Room
     function connectWs() {
       return new Promise((resolve) => {
         if (ws && ws.readyState === WebSocket.OPEN) return resolve();
@@ -864,13 +909,12 @@
     }
 
     async function startPeerConnection(isCaller) {
-      await ensureAudioSetup();
+      await ensureFullMicEngine();
       if (pc) pc.close();
       pendingCandidates = [];
       pc = new RTCPeerConnection(rtcConfig);
 
-      // Add BOTH normal mic track and Gemini AI stream track (toggled cleanly via aiVoiceOn)
-      pc.addTrack(rawAudioTrack, rawMicStream);
+      rawDest.stream.getAudioTracks().forEach((t) => pc.addTrack(t, rawDest.stream));
       aiDest.stream.getAudioTracks().forEach((t) => pc.addTrack(t, aiDest.stream));
 
       pc.ontrack = (event) => {
@@ -903,6 +947,11 @@
       document.getElementById('roomActiveView').style.display = 'flex';
       document.getElementById('activeCodeDisplay').textContent = code;
       document.getElementById('peerStatusText').textContent = statusText;
+      // Call mein hone par Self-Test auto OFF taaki echo na ho
+      if (selfTestOn) {
+        selfTestOn = false;
+        updateSelfTestRouting();
+      }
       updateStatusBanner();
     }
 
@@ -918,7 +967,7 @@
       updateStatusBanner();
     }
 
-    // Event Bindings
+    // Event Listeners
     document.querySelectorAll('.tab').forEach((tab) => {
       tab.onclick = () => {
         document.querySelectorAll('.tab').forEach((t) => t.classList.remove('active'));
@@ -941,18 +990,55 @@
     document.getElementById('voiceToggle').onclick = async function () {
       aiVoiceOn = !aiVoiceOn;
       this.classList.toggle('on', aiVoiceOn);
-      await ensureAudioSetup();
+      // Agar call room mein nahi ho toh Self-Test khud ON ho jaayega taaki aawaz sunai de
+      if (aiVoiceOn && !roomCode && !selfTestOn) {
+        selfTestOn = true;
+      }
+      await ensureFullMicEngine();
+      updateSelfTestRouting();
       updateStatusBanner();
     };
 
-    document.getElementById('micOrb').onclick = async () => {
-      await ensureAudioSetup();
+    document.getElementById('selfTestBtn').onclick = async () => {
+      selfTestOn = !selfTestOn;
+      await ensureFullMicEngine();
+      updateSelfTestRouting();
+      updateStatusBanner();
     };
 
-    document.getElementById('selfTestToggle').onclick = async function () {
-      selfTestOn = !selfTestOn;
-      this.classList.toggle('on', selfTestOn);
-      await ensureAudioSetup();
+    document.getElementById('testVoiceBtn').onclick = async function () {
+      const btn = this;
+      btn.textContent = '⏳ Baj raha hai...';
+      if (!selfTestOn) {
+        selfTestOn = true;
+      }
+      await ensurePlaybackContext();
+      try {
+        const res = await fetch('/api/test-tts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text: `Hello, main ${selectedVoice.name} bol rahi hoon. Ab meri aawaz bilkul saaf sunai degi.`,
+            voiceName: selectedVoice.voiceId,
+            tone: currentTone
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          document.getElementById('statusPill').textContent = `⚠️ ${data.error || 'API Key error'}`;
+        } else {
+          document.getElementById('statusPill').textContent = `🔊 ${selectedVoice.name} ki sample voice baj rahi hai!`;
+          await playCleanGeminiAudio(data.audioBase64, data.mimeType);
+        }
+      } catch (e) {
+        document.getElementById('statusPill').textContent = '⚠️ Server se connect nahi ho paya';
+      } finally {
+        btn.textContent = '🔊 Voice Suno';
+      }
+    };
+
+    document.getElementById('micOrb').onclick = async () => {
+      await ensureFullMicEngine();
     };
 
     document.getElementById('gainSlider').oninput = function () {
@@ -967,7 +1053,7 @@
     document.getElementById('closeRoomModal').onclick = () => document.getElementById('roomModal').classList.remove('open');
 
     document.getElementById('createRoomBtn').onclick = async () => {
-      await ensureAudioSetup();
+      await ensureFullMicEngine();
       await connectWs();
       ws.send(JSON.stringify({ type: 'create-room' }));
     };
@@ -975,7 +1061,7 @@
     document.getElementById('joinRoomBtn').onclick = async () => {
       const code = document.getElementById('joinCodeInput').value.trim();
       if (code.length !== 4) return alert('4-digit code daalo');
-      await ensureAudioSetup();
+      await ensureFullMicEngine();
       await connectWs();
       ws.send(JSON.stringify({ type: 'join-room', code }));
     };
@@ -1016,3 +1102,4 @@
   </script>
 </body>
 </html>
+
