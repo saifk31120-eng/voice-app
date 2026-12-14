@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AI Voice Changer — Instant Live</title>
+  <title>Gemini AI Voice — Live Call</title>
   <style>
     :root {
       --bg: #0b0d14;
@@ -13,6 +13,7 @@
       --accent: #7c5cff;
       --accent-glow: rgba(124, 92, 255, 0.45);
       --green: #10b981;
+      --sky: #38bdf8;
       --text: #f3f4f6;
       --muted: #9ca3af;
     }
@@ -80,6 +81,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
     }
     .title { font-size: 15px; font-weight: 700; }
     .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
@@ -93,7 +95,7 @@
       transition: 0.2s;
       flex-shrink: 0;
     }
-    .switch.on { background: #38bdf8; }
+    .switch.on { background: var(--sky); }
     .switch::after {
       content: "";
       position: absolute;
@@ -160,7 +162,7 @@
       color: #fff;
     }
     .v-name { font-size: 14px; font-weight: 700; }
-    .v-tag { font-size: 11px; color: #38bdf8; margin-top: 2px; }
+    .v-tag { font-size: 11px; color: var(--sky); margin-top: 2px; }
     .v-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     .tones {
@@ -181,9 +183,9 @@
       white-space: nowrap;
     }
     .tone.active {
-      background: #38bdf8;
+      background: var(--sky);
       color: #082f49;
-      border-color: #38bdf8;
+      border-color: var(--sky);
     }
 
     .live-hub {
@@ -205,12 +207,16 @@
       font-size: 32px;
       cursor: pointer;
       box-shadow: 0 0 24px var(--accent-glow);
-      transition: transform 0.1s ease;
+      transition: transform 0.12s ease, background 0.2s ease;
       user-select: none;
     }
-    .mic-orb.streaming {
+    .mic-orb.speaking {
       background: radial-gradient(circle at 30% 30%, #34d399, var(--green));
-      box-shadow: 0 0 28px rgba(16, 185, 129, 0.55);
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.65);
+    }
+    .mic-orb.converting {
+      background: radial-gradient(circle at 30% 30%, #7dd3fc, #0284c7);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.6);
     }
     .status-pill {
       background: #1f2538;
@@ -245,7 +251,7 @@
       border-radius: 14px;
       padding: 10px 12px;
     }
-    input[type="range"] { width: 100%; margin-top: 6px; accent-color: #38bdf8; }
+    input[type="range"] { width: 100%; margin-top: 6px; accent-color: var(--sky); }
 
     .modal-bg {
       position: fixed;
@@ -317,16 +323,16 @@
 
     <div class="card row-between">
       <div>
-        <div class="title" id="aiStateTitle">Live Voice Changer: OFF</div>
+        <div class="title" id="aiStateTitle">Gemini AI Voice: OFF</div>
         <div class="sub" id="aiStateSub">Abhi normal aawaz jaa rahi hai • ON karo badalne ke liye</div>
       </div>
       <div class="switch" id="voiceToggle"></div>
     </div>
 
     <div class="tabs">
-      <div class="tab active" data-cat="girls">Girls (6)</div>
-      <div class="tab" data-cat="boys">Boys (5)</div>
-      <div class="tab" data-cat="men">Men (5)</div>
+      <div class="tab active" data-cat="girls">Girls (4)</div>
+      <div class="tab" data-cat="boys">Boys (2)</div>
+      <div class="tab" data-cat="men">Men (2)</div>
     </div>
 
     <div class="voices" id="voiceGrid"></div>
@@ -341,8 +347,8 @@
 
     <div class="card live-hub">
       <div class="mic-orb" id="micOrb">🎙️</div>
-      <div class="title" id="liveHeadline">Tap Mic or Turn On Self-Test</div>
-      <div class="status-pill" id="statusPill">Ready • Instant Live Mode</div>
+      <div class="title" id="liveHeadline">Hands-Free Auto Mic</div>
+      <div class="status-pill" id="statusPill">Bina button dabaye seedha bolo</div>
 
       <div class="controls-row">
         <div class="ctrl-box">
@@ -350,28 +356,29 @@
           <div class="switch" id="selfTestToggle"></div>
         </div>
         <div class="ctrl-box">
-          <span>⚡ Mode</span>
-          <span style="color:#38bdf8;">Instant Live</span>
+          <span>✨ Engine</span>
+          <span style="color:#38bdf8;">Gemini Studio</span>
         </div>
       </div>
 
       <div class="slider-wrap">
         <div class="row-between" style="font-size:12px;">
-          <span>🔊 Voice Loudness Boost</span>
-          <span id="gainLabel" style="color:#38bdf8;font-weight:700;">140%</span>
+          <span>🔊 Clean Output Volume</span>
+          <span id="gainLabel" style="color:#38bdf8;font-weight:700;">110%</span>
         </div>
-        <input type="range" id="gainSlider" min="80" max="280" value="140" />
+        <input type="range" id="gainSlider" min="70" max="160" value="110" />
       </div>
     </div>
   </div>
 
+  <!-- Live Call Room Modal -->
   <div class="modal-bg" id="roomModal">
     <div class="modal">
       <div class="row-between">
         <div class="title">📞 Live Call Room</div>
         <button class="icon-btn" id="closeRoomModal">✕</button>
       </div>
-      <div class="sub">Dono taraf se normal call jaisi live baat hogi. Earphones lagana best rahega.</div>
+      <div class="sub">Dono taraf se hands-free baat hogi. Earphones lagana best rahega.</div>
 
       <div id="roomIdleView" style="display:flex;flex-direction:column;gap:10px;">
         <button class="btn-primary" id="createRoomBtn">+ Create New Call Room</button>
@@ -384,7 +391,7 @@
         <div class="card" style="text-align:center;background:#0f131f;">
           <div class="sub">Yeh Code ya Link share karo:</div>
           <div id="activeCodeDisplay" style="font-size:28px;font-weight:800;letter-spacing:4px;color:#38bdf8;margin:6px 0;">----</div>
-          <div class="sub" id="peerStatusText">Dost ke join hone ka wait...</div>
+          <div class="sub" id="peerStatusText">Join hone ka wait...</div>
         </div>
         <button class="btn-primary" id="copyLinkBtn">📋 Copy Invite Link</button>
         <button class="btn-secondary" id="leaveRoomBtn" style="color:#fca5a5;">End Call / Leave Room</button>
@@ -392,6 +399,7 @@
     </div>
   </div>
 
+  <!-- Admin PIN Modal -->
   <div class="modal-bg" id="adminModal">
     <div class="modal">
       <div class="row-between">
@@ -407,60 +415,49 @@
   <audio id="remoteAudio" autoplay playsinline></audio>
 
   <script>
-    const PRESETS = {
+    // Authentic Gemini Prebuilt Studio Voices
+    const VOICES = {
       girls: [
-        { name: 'Diya', tag: 'Natural', desc: 'Most Realistic', pitch: 1.26, formant: 2350, color: '#a78bfa' },
-        { name: 'Riya', tag: 'Kore', desc: 'Clear Confident', pitch: 1.30, formant: 2500, color: '#fb923c' },
-        { name: 'Ananya', tag: 'Aoede', desc: 'Sweet Girl', pitch: 1.36, formant: 2750, color: '#f472b6' },
-        { name: 'Kavya', tag: 'Aria', desc: 'Bright Young', pitch: 1.40, formant: 2900, color: '#38bdf8' },
-        { name: 'Meera', tag: 'Leda', desc: 'Soft Cute', pitch: 1.44, formant: 3000, color: '#e879f9' },
-        { name: 'Zara', tag: 'Lyra', desc: 'High Tone', pitch: 1.50, formant: 3200, color: '#f43f5e' }
+        { name: 'Ananya', voiceId: 'Aoede', desc: 'Natural Sweet', color: '#f472b6' },
+        { name: 'Riya', voiceId: 'Kore', desc: 'Clear Confident', color: '#fb923c' },
+        { name: 'Meera', voiceId: 'Leda', desc: 'Soft Cute', color: '#e879f9' },
+        { name: 'Kavya', voiceId: 'Zephyr', desc: 'Bright Young', color: '#38bdf8' }
       ],
       boys: [
-        { name: 'Aarav', tag: 'Puck', desc: 'Teen Energetic', pitch: 1.15, formant: 1850, color: '#38bdf8' },
-        { name: 'Kabir', tag: 'Fenrir', desc: 'Cool Casual', pitch: 1.08, formant: 1650, color: '#34d399' },
-        { name: 'Rohan', tag: 'Zephyr', desc: 'Light Youth', pitch: 1.20, formant: 2000, color: '#818cf8' },
-        { name: 'Dev', tag: 'Orus', desc: 'Smooth Boy', pitch: 1.12, formant: 1750, color: '#fbbf24' },
-        { name: 'Yash', tag: 'Echo', desc: 'Playful Kid', pitch: 1.28, formant: 2250, color: '#2dd4bf' }
+        { name: 'Aarav', voiceId: 'Puck', desc: 'Teen Energetic', color: '#38bdf8' },
+        { name: 'Rohan', voiceId: 'Fenrir', desc: 'Cool Casual', color: '#34d399' }
       ],
       men: [
-        { name: 'Vikram', tag: 'Charon', desc: 'Deep Bass', pitch: 0.76, formant: 650, color: '#6366f1' },
-        { name: 'Arjun', tag: 'Atlas', desc: 'Bold Studio', pitch: 0.84, formant: 850, color: '#0ea5e9' },
-        { name: 'Rudra', tag: 'Titan', desc: 'Heavy Voice', pitch: 0.68, formant: 520, color: '#ef4444' },
-        { name: 'Samar', tag: 'Orion', desc: 'Mature Calm', pitch: 0.88, formant: 950, color: '#10b981' },
-        { name: 'Karan', tag: 'Vortex', desc: 'Radio Host', pitch: 0.80, formant: 750, color: '#f59e0b' }
+        { name: 'Vikram', voiceId: 'Charon', desc: 'Deep Mature', color: '#6366f1' },
+        { name: 'Arjun', voiceId: 'Orus', desc: 'Bold Studio', color: '#0ea5e9' }
       ]
     };
 
-    const TONE_MODS = {
-      natural: { pitchMul: 1.0, gainMul: 1.0, eqGain: 4 },
-      soft: { pitchMul: 1.02, gainMul: 0.85, eqGain: 1 },
-      confident: { pitchMul: 0.98, gainMul: 1.2, eqGain: 6 },
-      energetic: { pitchMul: 1.03, gainMul: 1.35, eqGain: 8 },
-      whisper: { pitchMul: 1.05, gainMul: 0.8, eqGain: 10 }
-    };
-
     let currentCat = 'girls';
-    let selectedVoice = PRESETS.girls[0];
+    let selectedVoice = VOICES.girls[0];
     let currentTone = 'natural';
-    let voiceEnabled = false;
+    let aiVoiceOn = false;
     let selfTestOn = false;
-    let micActive = false;
-    let baseBoost = 1.4;
+    let outputVolume = 1.1;
 
+    // Clean Web Audio Engine (Zero clipping, 24kHz Gemini playback + Hands-free VAD)
     let audioCtx = null;
     let rawMicStream = null;
-    let micSource = null;
-    let delayA = null, delayB = null;
-    let tapGainA = null, tapGainB = null;
-    let modGainA = null, modGainB = null;
-    let modSource = null, modSplitter = null;
-    let dryGain = null;
-    let formantFilter = null;
-    let outputGain = null;
-    let remoteDest = null;
-    let analyser = null;
+    let rawAudioTrack = null;
+    let aiDest = null;
+    let masterGain = null;
+    let nextPlayTime = 0;
+    let isAiSpeaking = false;
 
+    // Hands-Free Auto Speech Detection (VAD)
+    let isRecordingPhrase = false;
+    let speechBuffers = [];
+    let speechSampleCount = 0;
+    let preRollBuffers = [];
+    let silenceMs = 0;
+    let activeConversions = 0;
+
+    // WebSocket + WebRTC
     let ws = null;
     let pc = null;
     let roomCode = null;
@@ -475,36 +472,25 @@
     function renderVoices() {
       const grid = document.getElementById('voiceGrid');
       grid.innerHTML = '';
-      PRESETS[currentCat].forEach((v) => {
+      VOICES[currentCat].forEach((v) => {
         const card = document.createElement('div');
         card.className = 'voice-card' + (selectedVoice.name === v.name ? ' active' : '');
         card.innerHTML = `
           <div class="avatar" style="background:${v.color};">${v.name[0]}</div>
           <div class="v-name">${v.name}</div>
-          <div class="v-tag">${v.tag}</div>
+          <div class="v-tag">${v.voiceId}</div>
           <div class="v-desc">${v.desc}</div>
         `;
         card.onclick = () => {
           selectedVoice = v;
           renderVoices();
-          applyDspSettings();
+          updateStatusBanner();
         };
         grid.appendChild(card);
       });
     }
 
-    function stopModulator() {
-      if (modSource) {
-        try { modSource.stop(); modSource.disconnect(); } catch {}
-        modSource = null;
-      }
-      if (modSplitter) {
-        try { modSplitter.disconnect(); } catch {}
-        modSplitter = null;
-      }
-    }
-
-    async function ensureAudioEngine() {
+    async function ensureAudioSetup() {
       if (!rawMicStream) {
         rawMicStream = await navigator.mediaDevices.getUserMedia({
           audio: {
@@ -513,172 +499,302 @@
             autoGainControl: true
           }
         });
+        rawAudioTrack = rawMicStream.getAudioTracks()[0];
+        rawAudioTrack.enabled = !aiVoiceOn;
       }
 
       if (!audioCtx) {
         const AC = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AC({ latencyHint: 'interactive' });
+        audioCtx = new AC();
 
-        micSource = audioCtx.createMediaStreamSource(rawMicStream);
+        // Transparent limiter so audio NEVER cracks or distorts
+        const limiter = audioCtx.createDynamicsCompressor();
+        limiter.threshold.value = -6;
+        limiter.knee.value = 12;
+        limiter.ratio.value = 4;
+        limiter.attack.value = 0.003;
+        limiter.release.value = 0.15;
 
-        const highPass = audioCtx.createBiquadFilter();
-        highPass.type = 'highpass';
-        highPass.frequency.value = 95;
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = outputVolume;
 
-        delayA = audioCtx.createDelay(0.5);
-        delayB = audioCtx.createDelay(0.5);
-        delayA.delayTime.value = 0;
-        delayB.delayTime.value = 0;
+        aiDest = audioCtx.createMediaStreamDestination();
 
-        tapGainA = audioCtx.createGain();
-        tapGainB = audioCtx.createGain();
-        tapGainA.gain.value = 0;
-        tapGainB.gain.value = 0;
+        limiter.connect(masterGain);
+        masterGain.connect(aiDest);
+        window._aiLimiter = limiter;
 
-        modGainA = audioCtx.createGain();
-        modGainB = audioCtx.createGain();
-
-        dryGain = audioCtx.createGain();
-        dryGain.gain.value = 1;
-
-        formantFilter = audioCtx.createBiquadFilter();
-        formantFilter.type = 'peaking';
-        formantFilter.Q.value = 1.6;
-
-        const compressor = audioCtx.createDynamicsCompressor();
-        compressor.threshold.value = -22;
-        compressor.knee.value = 18;
-        compressor.ratio.value = 6;
-        compressor.attack.value = 0.003;
-        compressor.release.value = 0.12;
-
-        outputGain = audioCtx.createGain();
-        analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 256;
-
-        remoteDest = audioCtx.createMediaStreamDestination();
-
-        micSource.connect(highPass);
-
-        highPass.connect(dryGain);
-        dryGain.connect(formantFilter);
-
-        highPass.connect(delayA);
-        highPass.connect(delayB);
-        delayA.connect(tapGainA);
-        delayB.connect(tapGainB);
-        tapGainA.connect(formantFilter);
-        tapGainB.connect(formantFilter);
-
-        formantFilter.connect(compressor);
-        compressor.connect(outputGain);
-        outputGain.connect(analyser);
-        outputGain.connect(remoteDest);
-
-        modGainA.connect(delayA.delayTime);
-        modGainB.connect(delayB.delayTime);
+        setupHandsFreeVad();
       }
 
       if (audioCtx.state === 'suspended') {
         await audioCtx.resume();
       }
 
-      micActive = true;
-      document.getElementById('micOrb').classList.add('streaming');
-      document.getElementById('liveHeadline').textContent = 'LIVE • Seedha Bolo';
-      applyDspSettings();
-      startOrbMeter();
-    }
-
-    function applyDspSettings() {
-      if (!audioCtx) return;
-
-      const tone = TONE_MODS[currentTone];
-      const finalPitch = selectedVoice.pitch * tone.pitchMul;
-      const windowSec = 0.045;
-
-      formantFilter.frequency.setTargetAtTime(selectedVoice.formant, audioCtx.currentTime, 0.02);
-      formantFilter.gain.setTargetAtTime(voiceEnabled ? tone.eqGain : 0, audioCtx.currentTime, 0.02);
-      outputGain.gain.setTargetAtTime(voiceEnabled ? baseBoost * tone.gainMul : baseBoost, audioCtx.currentTime, 0.02);
-
-      stopModulator();
-      tapGainA.gain.setValueAtTime(0, audioCtx.currentTime);
-      tapGainB.gain.setValueAtTime(0, audioCtx.currentTime);
-
-      if (!voiceEnabled || Math.abs(finalPitch - 1.0) < 0.02) {
-        dryGain.gain.setTargetAtTime(1, audioCtx.currentTime, 0.02);
-        return;
-      }
-
-      dryGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.02);
-
-      const freq = Math.abs(finalPitch - 1.0) / windowSec;
-      const periodSamples = Math.max(64, Math.round(audioCtx.sampleRate / freq));
-      const buf = audioCtx.createBuffer(4, periodSamples, audioCtx.sampleRate);
-
-      const chDelayA = buf.getChannelData(0);
-      const chDelayB = buf.getChannelData(1);
-      const chEnvA = buf.getChannelData(2);
-      const chEnvB = buf.getChannelData(3);
-
-      for (let i = 0; i < periodSamples; i++) {
-        const pA = i / periodSamples;
-        const pB = (pA + 0.5) % 1;
-
-        chDelayA[i] = finalPitch >= 1 ? (1 - pA) : pA;
-        chDelayB[i] = finalPitch >= 1 ? (1 - pB) : pB;
-
-        chEnvA[i] = Math.sin(Math.PI * pA);
-        chEnvB[i] = Math.sin(Math.PI * pB);
-      }
-
-      modGainA.gain.value = windowSec;
-      modGainB.gain.value = windowSec;
-
-      modSource = audioCtx.createBufferSource();
-      modSource.buffer = buf;
-      modSource.loop = true;
-
-      modSplitter = audioCtx.createChannelSplitter(4);
-      modSource.connect(modSplitter);
-
-      modSplitter.connect(modGainA, 0);
-      modSplitter.connect(modGainB, 1);
-      modSplitter.connect(tapGainA.gain, 2);
-      modSplitter.connect(tapGainB.gain, 3);
-
-      modSource.start();
+      updateSelfTestRouting();
+      updateStatusBanner();
     }
 
     function updateSelfTestRouting() {
-      if (!audioCtx || !outputGain) return;
-      try { outputGain.disconnect(audioCtx.destination); } catch {}
+      if (!audioCtx || !masterGain) return;
+      try { masterGain.disconnect(audioCtx.destination); } catch {}
       if (selfTestOn) {
-        outputGain.connect(audioCtx.destination);
-        document.getElementById('statusPill').textContent = '🎧 Self-Test LIVE (Earphones lagao)';
+        masterGain.connect(audioCtx.destination);
+      }
+    }
+
+    function updateStatusBanner() {
+      const titleEl = document.getElementById('aiStateTitle');
+      const subEl = document.getElementById('aiStateSub');
+      const pillEl = document.getElementById('statusPill');
+
+      titleEl.textContent = `Gemini AI Voice: ${aiVoiceOn ? 'ON' : 'OFF'}`;
+      subEl.textContent = aiVoiceOn
+        ? `Asli ${selectedVoice.name} (${selectedVoice.voiceId}) voice active hai`
+        : 'Abhi normal aawaz jaa rahi hai • ON karo badalne ke liye';
+
+      if (rawAudioTrack) {
+        rawAudioTrack.enabled = !aiVoiceOn;
+      }
+
+      if (!audioCtx) {
+        pillEl.textContent = 'Upar switch ya Self-Test ON karo';
+        return;
+      }
+
+      if (activeConversions > 0) {
+        pillEl.textContent = `✨ ${selectedVoice.name} ki aawaz ban rahi hai...`;
+      } else if (isRecordingPhrase) {
+        pillEl.textContent = '🎙️ Sun raha hai... (bolte raho)';
+      } else if (aiVoiceOn) {
+        pillEl.textContent = selfTestOn
+          ? `🎧 Self-Test Ready • Seedha bolo (${selectedVoice.name})`
+          : `📞 Live AI Ready • Seedha bolo (${selectedVoice.name})`;
       } else {
-        document.getElementById('statusPill').textContent = roomCode
-          ? `📞 Live Call • Room ${roomCode}`
-          : '🎙️ Mic Live • Call ke liye ready';
+        pillEl.textContent = roomCode
+          ? `📞 Normal Call Active • Room ${roomCode}`
+          : '🎙️ Normal Mic Active';
       }
     }
 
-    function startOrbMeter() {
-      const orb = document.getElementById('micOrb');
-      const data = new Uint8Array(analyser.frequencyBinCount);
-      function tick() {
-        if (!micActive || !analyser) return;
-        analyser.getByteFrequencyData(data);
-        let sum = 0;
-        for (let i = 0; i < 24; i++) sum += data[i];
-        const avg = sum / 24;
-        const scale = 1 + Math.min(0.28, avg / 320);
-        orb.style.transform = `scale(${scale.toFixed(3)})`;
-        requestAnimationFrame(tick);
-      }
-      tick();
+    // Hands-Free Voice Activity Detector (captures full words cleanly without button hold)
+    function setupHandsFreeVad() {
+      const source = audioCtx.createMediaStreamSource(rawMicStream);
+      const processor = audioCtx.createScriptProcessor(2048, 1, 1);
+      const silentSink = audioCtx.createGain();
+      silentSink.gain.value = 0;
+
+      source.connect(processor);
+      processor.connect(silentSink);
+      silentSink.connect(audioCtx.destination);
+
+      const sampleRate = audioCtx.sampleRate;
+      const chunkMs = (2048 / sampleRate) * 1000;
+      const maxPreRollChunks = Math.ceil(320 / chunkMs); // ~320ms pre-roll so first word never cuts
+
+      processor.onaudioprocess = (e) => {
+        const input = e.inputBuffer.getChannelData(0);
+
+        // Calculate RMS volume
+        let sumSq = 0;
+        for (let i = 0; i < input.length; i++) {
+          sumSq += input[i] * input[i];
+        }
+        const rms = Math.sqrt(sumSq / input.length);
+
+        const orb = document.getElementById('micOrb');
+        if (rms > 0.015 && !isAiSpeaking) {
+          orb.style.transform = `scale(${(1 + Math.min(0.22, rms * 2.2)).toFixed(3)})`;
+        } else {
+          orb.style.transform = 'scale(1)';
+        }
+
+        // Only capture for Gemini when AI Voice is ON and Gemini audio isn't echoing back
+        if (!aiVoiceOn || isAiSpeaking) {
+          isRecordingPhrase = false;
+          speechBuffers = [];
+          speechSampleCount = 0;
+          silenceMs = 0;
+          return;
+        }
+
+        const copy = new Float32Array(input);
+        const speechThreshold = 0.018;
+
+        if (!isRecordingPhrase) {
+          preRollBuffers.push(copy);
+          if (preRollBuffers.length > maxPreRollChunks) preRollBuffers.shift();
+
+          if (rms > speechThreshold) {
+            isRecordingPhrase = true;
+            silenceMs = 0;
+            speechBuffers = [...preRollBuffers];
+            speechSampleCount = speechBuffers.reduce((acc, b) => acc + b.length, 0);
+            preRollBuffers = [];
+            orb.classList.add('speaking');
+            updateStatusBanner();
+          }
+        } else {
+          speechBuffers.push(copy);
+          speechSampleCount += copy.length;
+
+          if (rms > speechThreshold * 0.85) {
+            silenceMs = 0;
+          } else {
+            silenceMs += chunkMs;
+          }
+
+          const durationSec = speechSampleCount / sampleRate;
+          // Send after 550ms pause or max 7 seconds per phrase
+          if (silenceMs >= 550 || durationSec >= 7.0) {
+            const captured = speechBuffers;
+            const totalSamples = speechSampleCount;
+            isRecordingPhrase = false;
+            speechBuffers = [];
+            speechSampleCount = 0;
+            silenceMs = 0;
+            orb.classList.remove('speaking');
+
+            if (durationSec >= 0.45) {
+              processAndSendPhrase(captured, totalSamples, sampleRate);
+            } else {
+              updateStatusBanner();
+            }
+          }
+        }
+      };
     }
 
+    function encodeWav16k(chunks, totalSamples, inputSampleRate) {
+      const merged = new Float32Array(totalSamples);
+      let offset = 0;
+      for (const c of chunks) {
+        merged.set(c, offset);
+        offset += c.length;
+      }
+
+      // Downsample cleanly to 16kHz mono for fast, crisp Gemini upload
+      const targetRate = 16000;
+      const ratio = inputSampleRate / targetRate;
+      const newLength = Math.round(merged.length / ratio);
+      const downsampled = new Float32Array(newLength);
+      for (let i = 0; i < newLength; i++) {
+        const idx = Math.min(merged.length - 1, Math.round(i * ratio));
+        downsampled[i] = merged[idx];
+      }
+
+      const buffer = new ArrayBuffer(44 + downsampled.length * 2);
+      const view = new DataView(buffer);
+
+      const writeStr = (pos, str) => {
+        for (let i = 0; i < str.length; i++) view.setUint8(pos + i, str.charCodeAt(i));
+      };
+
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + downsampled.length * 2, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true); // PCM
+      view.setUint16(22, 1, true); // Mono
+      view.setUint32(24, targetRate, true);
+      view.setUint32(28, targetRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, downsampled.length * 2, true);
+
+      let byteOffset = 44;
+      for (let i = 0; i < downsampled.length; i++) {
+        const s = Math.max(-1, Math.min(1, downsampled[i]));
+        view.setInt16(byteOffset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+        byteOffset += 2;
+      }
+
+      const bytes = new Uint8Array(buffer);
+      let binary = '';
+      for (let i = 0; i < bytes.byteLength; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary);
+    }
+
+    async function processAndSendPhrase(chunks, totalSamples, sampleRate) {
+      activeConversions++;
+      document.getElementById('micOrb').classList.add('converting');
+      updateStatusBanner();
+
+      try {
+        const audioBase64 = encodeWav16k(chunks, totalSamples, sampleRate);
+        const res = await fetch('/api/convert', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            audioBase64,
+            mimeType: 'audio/wav',
+            voiceName: selectedVoice.voiceId,
+            tone: currentTone
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          document.getElementById('statusPill').textContent = `⚠️ ${data.error || 'Voice error'}`;
+          return;
+        }
+
+        await playCleanGeminiAudio(data.audioBase64, data.mimeType);
+      } catch (err) {
+        document.getElementById('statusPill').textContent = '⚠️ Network slow, dubara bolo';
+      } finally {
+        activeConversions = Math.max(0, activeConversions - 1);
+        if (activeConversions === 0) {
+          document.getElementById('micOrb').classList.remove('converting');
+        }
+        updateStatusBanner();
+      }
+    }
+
+    async function playCleanGeminiAudio(base64, mimeType) {
+      if (!audioCtx) return;
+      if (audioCtx.state === 'suspended') await audioCtx.resume();
+
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+
+      let audioBuffer;
+      if (mimeType && mimeType.includes('pcm')) {
+        const rateMatch = mimeType.match(/rate=(\d+)/);
+        const pcmRate = rateMatch ? Number(rateMatch[1]) : 24000;
+        const int16 = new Int16Array(bytes.buffer, bytes.byteOffset, Math.floor(bytes.byteLength / 2));
+        audioBuffer = audioCtx.createBuffer(1, int16.length, pcmRate);
+        const channel = audioBuffer.getChannelData(0);
+        for (let i = 0; i < int16.length; i++) {
+          channel[i] = int16[i] / 32768.0;
+        }
+      } else {
+        audioBuffer = await audioCtx.decodeAudioData(bytes.buffer.slice(0));
+      }
+
+      const source = audioCtx.createBufferSource();
+      source.buffer = audioBuffer;
+      source.connect(window._aiLimiter);
+
+      const startAt = Math.max(audioCtx.currentTime + 0.02, nextPlayTime);
+      nextPlayTime = startAt + audioBuffer.duration;
+      isAiSpeaking = true;
+
+      source.onended = () => {
+        if (audioCtx.currentTime >= nextPlayTime - 0.05) {
+          isAiSpeaking = false;
+        }
+      };
+
+      source.start(startAt);
+    }
+
+    // Live WebRTC Room Call (Partner hears Gemini voice when ON, real voice when OFF)
     function connectWs() {
       return new Promise((resolve) => {
         if (ws && ws.readyState === WebSocket.OPEN) return resolve();
@@ -690,16 +806,16 @@
 
           if (msg.type === 'room-created') {
             roomCode = msg.code;
-            showActiveRoom(roomCode, 'Dost ke join hone ka wait...');
+            showActiveRoom(roomCode, 'Join hone ka wait...');
           }
 
           if (msg.type === 'room-joined') {
             roomCode = msg.code;
-            showActiveRoom(roomCode, 'Connected! Live audio chalu ho raha hai...');
+            showActiveRoom(roomCode, 'Connected! Live audio jud raha hai...');
           }
 
           if (msg.type === 'peer-joined') {
-            document.getElementById('peerStatusText').textContent = 'Dost join ho gaya! Connecting...';
+            document.getElementById('peerStatusText').textContent = 'Partner join ho gaya! Connecting...';
             await startPeerConnection(true);
           }
 
@@ -728,7 +844,7 @@
           }
 
           if (msg.type === 'peer-left') {
-            document.getElementById('peerStatusText').textContent = 'Dost ne call cut kar diya.';
+            document.getElementById('peerStatusText').textContent = 'Call disconnect ho gaya.';
             if (pc) { pc.close(); pc = null; }
             pendingCandidates = [];
           }
@@ -748,18 +864,21 @@
     }
 
     async function startPeerConnection(isCaller) {
-      await ensureAudioEngine();
+      await ensureAudioSetup();
       if (pc) pc.close();
       pendingCandidates = [];
       pc = new RTCPeerConnection(rtcConfig);
 
-      remoteDest.stream.getAudioTracks().forEach((track) => {
-        pc.addTrack(track, remoteDest.stream);
-      });
+      // Add BOTH normal mic track and Gemini AI stream track (toggled cleanly via aiVoiceOn)
+      pc.addTrack(rawAudioTrack, rawMicStream);
+      aiDest.stream.getAudioTracks().forEach((t) => pc.addTrack(t, aiDest.stream));
 
       pc.ontrack = (event) => {
         const remoteAudio = document.getElementById('remoteAudio');
-        remoteAudio.srcObject = event.streams[0];
+        if (!remoteAudio.srcObject) {
+          remoteAudio.srcObject = new MediaStream();
+        }
+        remoteAudio.srcObject.addTrack(event.track);
         remoteAudio.play().catch(() => {});
       };
 
@@ -784,7 +903,7 @@
       document.getElementById('roomActiveView').style.display = 'flex';
       document.getElementById('activeCodeDisplay').textContent = code;
       document.getElementById('peerStatusText').textContent = statusText;
-      updateSelfTestRouting();
+      updateStatusBanner();
     }
 
     function resetRoomUI() {
@@ -796,17 +915,18 @@
       document.getElementById('roomBtn').classList.remove('active');
       document.getElementById('roomIdleView').style.display = 'flex';
       document.getElementById('roomActiveView').style.display = 'none';
-      updateSelfTestRouting();
+      updateStatusBanner();
     }
 
+    // Event Bindings
     document.querySelectorAll('.tab').forEach((tab) => {
       tab.onclick = () => {
         document.querySelectorAll('.tab').forEach((t) => t.classList.remove('active'));
         tab.classList.add('active');
         currentCat = tab.dataset.cat;
-        selectedVoice = PRESETS[currentCat][0];
+        selectedVoice = VOICES[currentCat][0];
         renderVoices();
-        applyDspSettings();
+        updateStatusBanner();
       };
     });
 
@@ -815,44 +935,39 @@
         document.querySelectorAll('.tone').forEach((p) => p.classList.remove('active'));
         pill.classList.add('active');
         currentTone = pill.dataset.tone;
-        applyDspSettings();
       };
     });
 
     document.getElementById('voiceToggle').onclick = async function () {
-      voiceEnabled = !voiceEnabled;
-      this.classList.toggle('on', voiceEnabled);
-      document.getElementById('aiStateTitle').textContent = `Live Voice Changer: ${voiceEnabled ? 'ON' : 'OFF'}`;
-      document.getElementById('aiStateSub').textContent = voiceEnabled
-        ? `Ab ${selectedVoice.name} ki aawaz live jaa rahi hai`
-        : 'Abhi normal aawaz jaa rahi hai • ON karo badalne ke liye';
-      if (!audioCtx && micActive) await ensureAudioEngine();
-      applyDspSettings();
+      aiVoiceOn = !aiVoiceOn;
+      this.classList.toggle('on', aiVoiceOn);
+      await ensureAudioSetup();
+      updateStatusBanner();
     };
 
     document.getElementById('micOrb').onclick = async () => {
-      await ensureAudioEngine();
-      updateSelfTestRouting();
+      await ensureAudioSetup();
     };
 
     document.getElementById('selfTestToggle').onclick = async function () {
       selfTestOn = !selfTestOn;
       this.classList.toggle('on', selfTestOn);
-      if (selfTestOn) await ensureAudioEngine();
-      updateSelfTestRouting();
+      await ensureAudioSetup();
     };
 
     document.getElementById('gainSlider').oninput = function () {
-      baseBoost = Number(this.value) / 100;
+      outputVolume = Number(this.value) / 100;
       document.getElementById('gainLabel').textContent = `${this.value}%`;
-      applyDspSettings();
+      if (masterGain && audioCtx) {
+        masterGain.gain.setTargetAtTime(outputVolume, audioCtx.currentTime, 0.02);
+      }
     };
 
     document.getElementById('roomBtn').onclick = () => document.getElementById('roomModal').classList.add('open');
     document.getElementById('closeRoomModal').onclick = () => document.getElementById('roomModal').classList.remove('open');
 
     document.getElementById('createRoomBtn').onclick = async () => {
-      await ensureAudioEngine();
+      await ensureAudioSetup();
       await connectWs();
       ws.send(JSON.stringify({ type: 'create-room' }));
     };
@@ -860,7 +975,7 @@
     document.getElementById('joinRoomBtn').onclick = async () => {
       const code = document.getElementById('joinCodeInput').value.trim();
       if (code.length !== 4) return alert('4-digit code daalo');
-      await ensureAudioEngine();
+      await ensureAudioSetup();
       await connectWs();
       ws.send(JSON.stringify({ type: 'join-room', code }));
     };
