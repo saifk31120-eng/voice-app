@@ -1,0 +1,14 @@
+{
+  "appId": "com.voicechanger.app",
+  "appName": "AI Voice Changer",
+  "webDir": "public",
+  "server": {
+    "url": "https://YOUR-APP.onrender.com",
+    "cleartext": false,
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#000000"
+  }
+}

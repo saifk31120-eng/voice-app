@@ -1,0 +1,19 @@
+{
+  "name": "AI Voice Changer",
+  "short_name": "VoiceChanger",
+  "description": "Hyper-natural AI voice changer and private call rooms.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%23000'/><circle cx='256' cy='256' r='150' fill='none' stroke='%237c5cff' stroke-width='20'/><rect x='226' y='150' width='60' height='128' rx='30' fill='%23fff'/><path d='M176 246a80 80 0 0 0 160 0M256 326v40' stroke='%23fff' stroke-width='18' fill='none' stroke-linecap='round'/></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
